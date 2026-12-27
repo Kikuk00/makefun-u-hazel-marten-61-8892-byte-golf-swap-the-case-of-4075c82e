@@ -1,8 +1,12 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import fs from "node:fs";
 
-const name = readdirSync("/input")[0];
-const data = readFileSync("/input/" + name);
-const swapped = data.map((byte) =>
-  (byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122) ? byte ^ 32 : byte,
-);
-writeFileSync("/output/" + name.replace(".in", ".out"), swapped);
+const name = fs.readdirSync("/input")[0];
+const data = fs.readFileSync("/input/" + name);
+
+for (let i = 0; i < data.length; i++) {
+  if ((data[i] | 32) >= 97 && (data[i] | 32) <= 122) {
+    data[i] ^= 32;
+  }
+}
+
+fs.writeFileSync("/output/" + name.slice(0, -3) + ".out", data);
